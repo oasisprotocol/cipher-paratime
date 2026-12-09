@@ -9,14 +9,14 @@ on:
       # Pattern that roughly matches Cipher ParaTime's version tags.
       # For more details on GitHub Actions' pattern match syntax, see:
       # https://help.github.com/en/actions/automating-your-workflow-with-github-actions/workflow-syntax-for-github-actions#patterns-to-match-branches-and-tags.
-      - 'v[0-9]+.[0-9]+*'
+      - "v[0-9]+.[0-9]+*"
 
 jobs:
   prepare-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Go
         uses: actions/setup-go@v5

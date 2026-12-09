@@ -16,17 +16,19 @@ on:
       - stable/*
 
 jobs:
-
   lint-rust:
     # NOTE: This name appears in GitHub's Checks API.
     name: lint-rust
     runs-on: ubuntu-latest
+    env:
+      # Use clang-21 to avoid mbedtls bindgen issues.
+      LIBCLANG_PATH: /usr/lib/llvm-21/lib
     defaults:
       run:
         working-directory: ./runtime
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Rust
         run: rustup show
