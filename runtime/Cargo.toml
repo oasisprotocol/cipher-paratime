@@ -1,6 +1,6 @@
 [package]
 name = "cipher-paratime"
-version = "3.8.0-testnet"
+version = "3.8.0"
 authors = ["Oasis Protocol Foundation <info@oasis.net>"]
 edition = "2021"
 license = "Apache-2.0"
