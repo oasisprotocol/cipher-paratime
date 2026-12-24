@@ -12,7 +12,7 @@ on:
     - cron: "0 0 * * *"
 
 jobs:
-  check-reproducible-build:
+  check-reproducible-build-runtime:
     # NOTE: This name appears in GitHub's Checks API.
     name: check-reproducibility
     runs-on: ubuntu-latest
@@ -24,7 +24,7 @@ jobs:
         id: build-1
         uses: oasisprotocol/oasis-sdk/.github/actions/hash-rust@main
         with:
-          image: oasisprotocol/runtime-builder:main
+          image: ghcr.io/oasisprotocol/runtime-builder:main
           pkg-dirs: runtime
           binaries: cipher-paratime
 
@@ -32,7 +32,7 @@ jobs:
         id: build-2
         uses: oasisprotocol/oasis-sdk/.github/actions/hash-rust@main
         with:
-          image: oasisprotocol/runtime-builder:main
+          image: ghcr.io/oasisprotocol/runtime-builder:main
           pkg-dirs: runtime
           binaries: cipher-paratime
 
@@ -52,7 +52,7 @@ jobs:
         id: build-1
         uses: oasisprotocol/oasis-sdk/.github/actions/hash-rust@main
         with:
-          image: oasisprotocol/runtime-builder:main
+          image: ghcr.io/oasisprotocol/runtime-builder:main
           pkg-dirs: runtime
           binaries: cipher-paratime.sgxs
           sgx: yes
@@ -61,7 +61,7 @@ jobs:
         id: build-2
         uses: oasisprotocol/oasis-sdk/.github/actions/hash-rust@main
         with:
-          image: oasisprotocol/runtime-builder:main
+          image: ghcr.io/oasisprotocol/runtime-builder:main
           pkg-dirs: runtime
           binaries: cipher-paratime.sgxs
           sgx: yes
